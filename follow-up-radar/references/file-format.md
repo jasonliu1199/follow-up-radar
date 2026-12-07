@@ -1,11 +1,11 @@
-# `open-loops.md` file format
+# `follow-ups.md` file format
 
 The tracker is one Markdown file that a person can read and edit as easily as an agent can. Keep it
 somewhere that persists between sessions: the workspace root, the agent's home folder, or a notes
 folder the user chose.
 
 ```markdown
-# Open loops
+# Follow-ups
 
 ## Open
 
@@ -39,7 +39,7 @@ folder the user chose.
 - Open items stay under `## Open`. When an item closes, tick it, add `closed` (and a `note` saying
   why), and move it to the top of `## Done`.
 - Keep at most the 50 most recent items under `## Done`. Delete older ones, or move them to an
-  `open-loops-archive.md` file next to it if the user wants history.
+  `follow-ups-archive.md` file next to it if the user wants history.
 - Times are local time in `YYYY-MM-DD HH:MM`. Due dates may be just `YYYY-MM-DD`.
 
 ## Fields
@@ -51,7 +51,7 @@ folder the user chose.
 | `priority` | no | `high`, `normal` (default) or `low`. |
 | `due` | no | When it has to be done by. |
 | `who` | no | The other person, and the channel, when there is one. |
-| `source` | no | Where the loop came from, with a short quote when that helps. |
+| `source` | no | Where the follow-up came from, with a short quote when that helps. |
 | `ref` | no | A machine id for auto-closing, such as `whatsapp:<chat id>`, `email:<thread id>`, `slack:<channel>/<ts>`. |
 | `added` | yes | When it was added. |
 | `reminded` | no | How many times the user has been reminded. |

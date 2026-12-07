@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Keep an open-loops.md tracker valid. Python 3.8+, standard library only.
+"""Keep an follow-ups.md tracker valid. Python 3.8+, standard library only.
 
-The file path comes from --file, else $OPEN_LOOPS_FILE, else ./open-loops.md.
+The file path comes from --file, else $FOLLOW_UPS_FILE, else ./follow-ups.md.
 
-  loops.py init
-  loops.py add --type reply|promise|waiting|deadline|event --title "..." [--priority high|normal|low]
+  followups.py init
+  followups.py add --type reply|promise|waiting|deadline|event --title "..." [--priority high|normal|low]
                [--due YYYY-MM-DD] [--who "..."] [--source "..."] [--ref "..."] [--draft "..."]
-  loops.py list [--status open|done|all] [--json]
-  loops.py update <id> [--title ...] [--priority ...] [--due ...] [--who ...] [--source ...]
+  followups.py list [--status open|done|all] [--json]
+  followups.py update <id> [--title ...] [--priority ...] [--due ...] [--who ...] [--source ...]
                [--ref ...] [--draft ...] [--note ...]
-  loops.py remind <id>
-  loops.py done <id> [--note "..."]
-  loops.py reopen <id>
-  loops.py check
-  loops.py prune [--keep 50]
+  followups.py remind <id>
+  followups.py done <id> [--note "..."]
+  followups.py reopen <id>
+  followups.py check
+  followups.py prune [--keep 50]
 
 Every command prints JSON. Exit status is 0 on success, 1 on a usage or data error.
 """
@@ -34,7 +34,7 @@ FIELD_ORDER = [
 ]
 ITEM_RE = re.compile(r"^- \[( |x|X)\] (.+?)\s*$")
 FIELD_RE = re.compile(r"^\s{2,}- ([a-z_]+):\s?(.*)$")
-HEADER = "# Open loops\n"
+HEADER = "# Follow-ups\n"
 
 
 def now():
@@ -42,7 +42,7 @@ def now():
 
 
 def path_from(args):
-    return args.file or os.environ.get("OPEN_LOOPS_FILE") or "open-loops.md"
+    return args.file or os.environ.get("FOLLOW_UPS_FILE") or "follow-ups.md"
 
 
 def parse(text):
@@ -107,7 +107,7 @@ def load(path):
 def save(path, open_items, done_items):
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix=".open-loops.", dir=directory)
+    fd, tmp = tempfile.mkstemp(prefix=".follow-ups.", dir=directory)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             handle.write(render(open_items, done_items))
@@ -151,7 +151,7 @@ def find(items, item_id):
     return None
 
 
-def same_loop(item, title, ref):
+def same_item(item, title, ref):
     if ref and item["fields"].get("ref") == ref:
         return True
     return one_line(item["title"]).lower() == one_line(title).lower()
@@ -171,7 +171,7 @@ def cmd_add(args):
     if not one_line(args.title):
         fail("title is empty")
     for item in open_items:
-        if same_loop(item, args.title, args.ref):
+        if same_item(item, args.title, args.ref):
             emit({"deduped": True, "item": public(item)})
     ids = {i["fields"].get("id") for i in open_items + done_items}
     fields = {
@@ -339,8 +339,8 @@ def cmd_prune(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Keep an open-loops.md tracker valid.")
-    parser.add_argument("--file", help="tracker path (default: $OPEN_LOOPS_FILE or ./open-loops.md)")
+    parser = argparse.ArgumentParser(description="Keep an follow-ups.md tracker valid.")
+    parser.add_argument("--file", help="tracker path (default: $FOLLOW_UPS_FILE or ./follow-ups.md)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("init").set_defaults(fn=cmd_init)

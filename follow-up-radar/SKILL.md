@@ -1,25 +1,25 @@
 ---
-name: open-loops
-description: Track the user's open loops, meaning everything they still owe someone or are waiting on. This covers messages and emails they haven't replied to, things they promised to do, people they're waiting on, deadlines and events. It finds new loops in the user's messages and email, drafts replies, reminds at the right time, and closes loops once they are done. Use it when the user asks what they still need to reply to or follow up on, what's outstanding or what they forgot, when they ask for a daily review or digest, when they say they'll do something later, or when a routine checks their inbox or chats.
+name: follow-up-radar
+description: Track the user's follow-ups, meaning everything they still owe someone or are waiting on. This covers messages and emails they haven't replied to, things they promised to do, people they're waiting on, deadlines and events. It finds new follow-ups in the user's messages and email, drafts replies, reminds at the right time, and closes follow-ups once they are done. Use it when the user asks what they still need to reply to or follow up on, what's outstanding or what they forgot, when they ask for a daily review or digest, when they say they'll do something later, or when a routine checks their inbox or chats.
 ---
 
-# Open loops
+# Follow-ups
 
-An open loop is anything the user still has to close: an answer someone is waiting for, a promise
+A follow-up is anything the user still has to close: an answer someone is waiting for, a promise
 they made, a reply they're waiting on from someone else, a deadline, or an event to prepare for.
-This skill keeps all of them in one plain Markdown file. It finds new loops in the sources you can
-read, suggests the next step, and closes loops as soon as there is evidence they are done.
+This skill keeps all of them in one plain Markdown file. It finds new follow-ups in the sources you can
+read, suggests the next step, and closes follow-ups as soon as there is evidence they are done.
 
-Your job is a trustworthy list, not a long one. Missing a real loop is bad. Filling the list with
+Your job is a trustworthy list, not a long one. Missing a real follow-up is bad. Filling the list with
 noise is worse, because the user stops reading it.
 
 ## The tracker file
 
-- Use `open-loops.md`, in a place that persists between sessions: the workspace root, the agent's
+- Use `follow-ups.md`, in a place that persists between sessions: the workspace root, the agent's
   home folder, or a folder the user names. If the user already keeps one, use theirs.
 - The format is in [references/file-format.md](references/file-format.md). Read it before you
   create or edit the file the first time.
-- If you can run scripts, `scripts/loops.py` (Python 3, standard library only) adds, lists, closes
+- If you can run scripts, `scripts/followups.py` (Python 3, standard library only) adds, lists, closes
   and checks items so the format stays valid. If you can't, edit the file directly and follow the
   format exactly.
 - Read the file before every change, and change only the items you mean to. The user may have
@@ -27,7 +27,7 @@ noise is worse, because the user stops reading it.
 
 ## 1. Capture
 
-Add a loop when one of these is true:
+Add a follow-up when one of these is true:
 
 | Signal | Type |
 | --- | --- |
@@ -61,7 +61,7 @@ When you add an item:
 
 ## 2. Close
 
-Close a loop only on evidence, and write the evidence in `note`:
+Close a follow-up only on evidence, and write the evidence in `note`:
 
 - `reply`: the user has sent a message or email in that conversation since the item was added
   (match by `ref` when you have it).
@@ -114,4 +114,4 @@ Use whatever your environment can read, and only with access the user has alread
 
 If you can't read a source, don't guess. Say which sources you checked in the review. Where the
 app supports it, the user can show the list somewhere else too, such as a task board, a page or a
-dashboard. Keep `open-loops.md` as the source of truth and sync from it.
+dashboard. Keep `follow-ups.md` as the source of truth and sync from it.
